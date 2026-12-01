@@ -37,7 +37,10 @@ function atleta(nome, { tag = "button", sel = false } = {}) {
 }
 
 /* ---------------- página inicial ---------------- */
-$("#medalhas").innerHTML = PERGUNTAS.map((q) => `<li><svg aria-hidden="true"><use href="#medalha"/></svg><b>${esc(q.titulo)}</b></li>`).join("");
+const medalhaLi = (q) => `<li><svg aria-hidden="true"><use href="#medalha"/></svg><b>${esc(q.titulo)}</b></li>`;
+$("#medalhas").innerHTML = PERGUNTAS.filter((q) => !q.palco).map(medalhaLi).join("");
+$("#medalhas-palco").innerHTML = PERGUNTAS.filter((q) => q.palco).map(medalhaLi).join("");
+$("#palco-bloco").hidden = !PERGUNTAS.some((q) => q.palco);
 $("#n-cat").textContent = String(PERGUNTAS.length).padStart(2, "0");
 $("#n-atl").textContent = String(ATLETAS.length).padStart(2, "0");
 
@@ -138,10 +141,13 @@ function trocarPara(idx) {
   trocando = true;
   const q = PERGUNTAS[idx];
   const cortina = $("#troca");
-  $("#troca-n").textContent = `Categoria ${idx + 1} de ${PERGUNTAS.length}`;
+  const abrePalco = q.palco && !PERGUNTAS[idx - 1]?.palco;
+  $("#troca-n").textContent = q.palco
+    ? `${abrePalco ? "Agora, o palco principal" : "Palco principal"} · ${idx + 1} de ${PERGUNTAS.length}`
+    : `Categoria ${idx + 1} de ${PERGUNTAS.length}`;
   $("#troca-t").textContent = q.titulo;
-  $("#troca-pips").innerHTML = PERGUNTAS.map((_, i) => `<i class="${i < idx ? "ok" : i === idx ? "agora" : ""}"></i>`).join("");
-  cortina.className = "troca";
+  $("#troca-pips").innerHTML = PERGUNTAS.map((p, i) => `<i class="${i < idx ? "ok" : i === idx ? "agora" : ""}${p.palco ? " pp" : ""}"></i>`).join("");
+  cortina.className = q.palco ? "troca ouro" : "troca";
   cortina.hidden = false;
   void cortina.offsetWidth;
   cortina.classList.add("entra");
@@ -162,6 +168,8 @@ function abrirPergunta(anima = "") {
   desenharPips();
   $("#q-titulo").textContent = q.titulo;
   $("#q-frase").textContent = q.frase;
+  $("#v-pergunta").classList.toggle("em-palco", !!q.palco);
+  $("#v-pergunta .sobre").textContent = q.palco ? "Palco principal · O Pandie de" : "O Pandie de";
   $("#grade-q").innerHTML = ATLETAS.map((a) => atleta(a.nome, { sel: a.nome === escolhido })).join("");
   $("#grade-q").querySelectorAll(".atleta").forEach((c, i) => c.style.setProperty("--i", i));
   const corpo = $("#v-pergunta .q-corpo");
@@ -218,7 +226,7 @@ function abrirRevisao() {
   $("#r-juiz").textContent = voto.eleitor;
   $("#r-ass").textContent = voto.eleitor;
   $("#lista-revisao").innerHTML = PERGUNTAS.map(
-    (q, i) => `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span class="cat">${esc(q.titulo)}</span>${avatar(voto.respostas[q.id], "p")}<span class="esc">${esc(voto.respostas[q.id])}</span></button></li>`
+    (q, i) => `${q.palco && !PERGUNTAS[i - 1]?.palco ? `<li class="divisor">Palco principal</li>` : ""}<li${q.palco ? ' class="pp"' : ""}><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span class="cat">${esc(q.titulo)}</span>${avatar(voto.respostas[q.id], "p")}<span class="esc">${esc(voto.respostas[q.id])}</span></button></li>`
   ).join("");
   aviso($("#aviso-envio"), "");
   $("#enviar").disabled = false;
@@ -435,10 +443,18 @@ function montarSlides({ total, ranking }) {
   const resumo = [];
   PERGUNTAS.forEach((q, i) => {
     const r = ranking[q.id] || [];
-    const tema = temas[i % temas.length];
-    resumo.push({ titulo: q.titulo, vencedores: r.length ? r.filter((x) => x.votos === r[0].votos).map((x) => x.nome) : [] });
+    const tema = q.palco ? "t-gold" : temas[i % temas.length];
+    resumo.push({ titulo: q.titulo, palco: !!q.palco, vencedores: r.length ? r.filter((x) => x.votos === r[0].votos).map((x) => x.nome) : [] });
+    // abertura do palco principal: um slide só para criar o clima antes dos prêmios de posição
+    if (q.palco && !PERGUNTAS[i - 1]?.palco) {
+      const n = PERGUNTAS.filter((p) => p.palco).length;
+      slides.push({ tema: "t-black", html: `<div class="slide">
+        <p class="k in">E agora, o momento mais esperado da noite</p>
+        <div class="placar in" ${d(2)}><div class="placar-tela"><span class="p-nome led">Palco principal</span></div></div>
+        <p class="in" ${d(4)}>${n === 1 ? "O prêmio" : `Os ${n} prêmios`} de posição.</p></div>` });
+    }
     slides.push({ tema, html: `<div class="slide">
-        <p class="k in">Categoria ${i + 1} de ${PERGUNTAS.length}</p>
+        <p class="k in">${q.palco ? "Palco principal · " : ""}Categoria ${i + 1} de ${PERGUNTAS.length}</p>
         <svg class="tr in" ${d(1)} aria-hidden="true"><use href="#trofeu"/></svg>
         <h1 class="in" ${d(2)}>${esc(q.titulo)}</h1>
         <p class="in" ${d(3)}>${esc(q.frase)}</p>
@@ -471,12 +487,15 @@ function montarSlides({ total, ranking }) {
         </div></div>` });
   });
 
-  slides.push({ tema: "t-black", html: `<div class="slide final">
-      <h1 class="in">Obrigado</h1>
-      <ol class="resumo">${resumo.map((x, j) => `<li class="in" ${d(j * 0.7 + 2)}>
+  const itemResumo = (x, j) => `<li class="in" ${d(j * 0.5 + 2)}>
         <span class="r-av">${x.vencedores.map((nome) => avatar(nome, "p")).join("")}</span>
         <span class="r-txt"><small>${esc(x.titulo)}</small><b>${x.vencedores.length ? x.vencedores.map(esc).join(" e ") : "Sem votos"}</b></span>
-      </li>`).join("")}</ol></div>` });
+      </li>`;
+  const doPalco = resumo.filter((x) => x.palco), demais = resumo.filter((x) => !x.palco);
+  slides.push({ tema: "t-black", html: `<div class="slide final">
+      <h1 class="in">Obrigado</h1>
+      ${doPalco.length ? `<p class="r-grupo in" ${d(1)}>Palco principal</p><ol class="resumo resumo-palco">${doPalco.map(itemResumo).join("")}</ol>` : ""}
+      <ol class="resumo">${demais.map((x, j) => itemResumo(x, j + doPalco.length)).join("")}</ol></div>` });
 
   $("#segs").innerHTML = slides.map(() => "<i></i>").join("");
 }
