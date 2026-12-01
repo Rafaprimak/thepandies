@@ -1,4 +1,4 @@
-import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=4";
+import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=6";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -493,9 +493,21 @@ function montarSlides({ total, ranking }) {
       </li>`;
   const doPalco = resumo.filter((x) => x.palco), demais = resumo.filter((x) => !x.palco);
   slides.push({ tema: "t-black", html: `<div class="slide final">
-      <h1 class="in">Obrigado</h1>
+      <h1 class="in">Os Pandies de ${EDICAO}</h1>
       ${doPalco.length ? `<p class="r-grupo in" ${d(1)}>Palco principal</p><ol class="resumo resumo-palco">${doPalco.map(itemResumo).join("")}</ol>` : ""}
       <ol class="resumo">${demais.map((x, j) => itemResumo(x, j + doPalco.length)).join("")}</ol></div>` });
+
+  // despedida: polaroid do time + recado
+  slides.push({ tema: "t-black", festa: true, html: `<div class="slide adeus">
+      <div class="coracoes" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--t:${7 + (i % 5)}s;--a:${((i * 0.9) % 7).toFixed(1)}s;--s:${0.6 + (i % 4) * 0.25}">♥</i>`).join("")}</div>
+      <figure class="polaroid in" ${d(1)}>
+        <img src="assets/time.jpg" alt="Time Panleaders Storm reunido com as medalhas">
+        <figcaption>nossa família ♥ ${EDICAO}</figcaption>
+      </figure>
+      <h1 class="in" ${d(4)}>Obrigado pelo ano de <span class="ano">${EDICAO}</span></h1>
+      <p class="fofo in" ${d(6)}>No cheer ninguém voa sozinho, e esse ano provou isso. Obrigado por cada treino, cada queda segurada e cada 5, 6, 7, 8 juntos.</p>
+      <p class="assina in" ${d(9)}>com carinho, Panleaders Storm ♥</p>
+    </div>` });
 
   $("#segs").innerHTML = slides.map(() => "<i></i>").join("");
 }
@@ -523,6 +535,7 @@ function ir(n) {
     };
     timers.push(setTimeout(() => requestAnimationFrame(passo), 250));
   }
+  if (s.festa) timers.push(setTimeout(confete, 1100));
   if (s.suspense) {
     s.revelado ? revelar(false) : (rufar(1.6), timers.push(setTimeout(() => revelar(true), 1700)));
   }

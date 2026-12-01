@@ -21,7 +21,7 @@ export const ATLETAS = [
   { nome: "Mari",    foto: "mari.jpg" },
   { nome: "Nicole",  foto: "nicole.jpg" },
   { nome: "Rafa",    foto: "rafa.jpg" },
-  { nome: "Thome",   foto: "" },
+  { nome: "Thome",   foto: "thome.jpg" },
   { nome: "Valéria", foto: "valeria.jpg" },
   { nome: "Yas",     foto: "yas.jpg" },
 ];
