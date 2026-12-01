@@ -32,7 +32,7 @@ function atleta(nome, { tag = "button", sel = false } = {}) {
     <svg class="medalha" aria-hidden="true"><use href="#medalha"/></svg>
     <span class="foto">${avatar(nome, "q")}</span>
     <span class="nome">${esc(nome)}</span>
-    <span class="time">${sel ? "Meu voto" : "Panleaders Storm"}</span>
+    <span class="time">${sel ? "Meu voto" : ""}</span>
   </${tag}>`;
 }
 
@@ -191,7 +191,7 @@ $("#grade-q").addEventListener("click", (e) => {
   $("#grade-q").querySelectorAll(".atleta").forEach((c) => {
     c.classList.toggle("sel", c === b);
     c.setAttribute("aria-pressed", c === b);
-    c.querySelector(".time").textContent = c === b ? "Meu voto" : "Panleaders Storm";
+    c.querySelector(".time").textContent = c === b ? "Meu voto" : "";
   });
   desenharPips();
   atualizarRodapeVoto();
