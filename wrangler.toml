@@ -11,3 +11,4 @@ run_worker_first = ["/api/*"]
 # Banco de votos (Cloudflare KV)
 [[kv_namespaces]]
 binding = "VOTES"
+id = "3df242e8d6b1467a9a5b3842eedbbfde"
