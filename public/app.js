@@ -157,6 +157,7 @@ function abrirPergunta(anima = "") {
   const q = PERGUNTAS[voto.idx];
   const escolhido = voto.respostas[q.id];
   $("#q-passo").textContent = `${voto.idx + 1} de ${PERGUNTAS.length}`;
+  $(".barra-sumula").style.setProperty("--prog", `${((voto.idx + 1) / PERGUNTAS.length) * 100}%`);
   $("#q-eleitor").innerHTML = `Juiz(a): <b>${esc(voto.eleitor)}</b>`;
   desenharPips();
   $("#q-titulo").textContent = q.titulo;
