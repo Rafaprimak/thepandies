@@ -264,6 +264,14 @@ body[data-tela="v-pergunta"] .som{display:none}
 .slide .foto-s{width:min(88vw,820px);border:8px solid var(--gold);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .slide svg.tr{width:clamp(100px,13vw,160px);height:clamp(143px,18.6vw,229px);filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
 .slide .placar{max-width:760px}
+.final h1{color:var(--gold);text-shadow:0 3px 0 var(--gold-d),0 0 50px rgba(242,193,78,.4)}
+.resumo{list-style:none;margin:8px 0 0;padding:0;width:min(100%,900px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;text-align:left}
+.resumo li{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(242,193,78,.25)}
+.r-av{display:flex;flex:0 0 auto}
+.r-av .av{width:46px;height:46px;font-size:21px;box-shadow:0 0 0 2px var(--gold)}
+.r-av .av+.av{margin-left:-12px}
+.r-txt small{display:block;font-size:13px;font-weight:600;color:#c9c4ba}
+.r-txt b{display:block;font:400 clamp(20px,2.2vw,26px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
 .slide .placar .placar-tela{align-items:center}
 
 .in{opacity:0;animation:sobe .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d,0s)}
@@ -347,6 +355,11 @@ body[data-tela="v-pergunta"] .som{display:none}
   .folha-lista button{grid-template-columns:1.3em minmax(0,1fr) auto auto;gap:8px}
   .folha-lista .cat{font-size:13px}
   .folha-lista .esc{font-size:17px}
+  .resumo{grid-template-columns:1fr;gap:6px}
+  .resumo li{padding:7px 10px;gap:10px}
+  .r-av .av{width:36px;height:36px;font-size:17px}
+  .r-txt small{font-size:12px}
+  .r-txt b{font-size:18px}
   .indicados{gap:12px}
   .indicados .atleta{width:min(28vw,150px)}
   .indicados .atleta .nome{font-size:18px}

@@ -431,9 +431,11 @@ function montarSlides({ total, ranking }) {
         <p class="in" ${d(3)}>em ${PERGUNTAS.length} categorias. Agora é com vocês.</p></div>` },
   ];
 
+  const resumo = [];
   PERGUNTAS.forEach((q, i) => {
     const r = ranking[q.id] || [];
     const tema = temas[i % temas.length];
+    resumo.push({ titulo: q.titulo, vencedores: r.length ? r.filter((x) => x.votos === r[0].votos).map((x) => x.nome) : [] });
     slides.push({ tema, html: `<div class="slide">
         <p class="k in">Categoria ${i + 1} de ${PERGUNTAS.length}</p>
         <svg class="tr in" ${d(1)} aria-hidden="true"><use href="#trofeu"/></svg>
@@ -468,10 +470,12 @@ function montarSlides({ total, ranking }) {
         </div></div>` });
   });
 
-  slides.push({ tema: "t-red", html: `<div class="slide">
-      <img class="foto-s in" src="assets/time.jpg" alt="Time Panleaders">
-      <h2 class="in" ${d(2)}>Obrigado, Panleaders Storm</h2>
-      <p class="in" ${d(3)}>Nos vemos no The Pandies ${+EDICAO + 1}.</p></div>` });
+  slides.push({ tema: "t-black", html: `<div class="slide final">
+      <h1 class="in">Obrigado</h1>
+      <ol class="resumo">${resumo.map((x, j) => `<li class="in" ${d(j * 0.7 + 2)}>
+        <span class="r-av">${x.vencedores.map((nome) => avatar(nome, "p")).join("")}</span>
+        <span class="r-txt"><small>${esc(x.titulo)}</small><b>${x.vencedores.length ? x.vencedores.map(esc).join(" e ") : "Sem votos"}</b></span>
+      </li>`).join("")}</ol></div>` });
 
   $("#segs").innerHTML = slides.map(() => "<i></i>").join("");
 }
