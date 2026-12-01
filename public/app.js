@@ -1,4 +1,4 @@
-import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js";
+import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=3";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

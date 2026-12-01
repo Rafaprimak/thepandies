@@ -23,7 +23,7 @@ export const ATLETAS = [
   { nome: "Rafa",    foto: "rafa.jpg" },
   { nome: "Thome",   foto: "" },
   { nome: "Valéria", foto: "valeria.jpg" },
-  { nome: "Yas",     foto: "" },
+  { nome: "Yas",     foto: "yas.jpg" },
 ];
 
 // id: curto, sem espaço e NUNCA mude depois que a votação começar

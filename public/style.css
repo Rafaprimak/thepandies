@@ -333,10 +333,11 @@ body[data-tela="v-pergunta"] .som{display:none}
 .deg.p3{grid-column:3;--d:.2s;--anel:#d98c4a}
 .ja .deg,.ja .empate{--d:0s!important;animation-delay:0s!important}
 .deg-gente{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-bottom:6px}
-.deg .av{--s:calc(min(21vw,118px) * var(--k,1));width:var(--s);height:var(--s);font-size:calc(var(--s) * .45);box-shadow:0 0 0 4px var(--anel)}
-.deg.p1 .av{--s:calc(min(29vw,168px) * var(--k,1));box-shadow:0 0 0 5px var(--gold),0 0 50px rgba(242,193,78,.5);animation:estoura .8s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
+.deg .av{--s:calc(min(25vw,150px) * var(--k,1));width:var(--s);height:var(--s);font-size:calc(var(--s) * .45);box-shadow:0 0 0 4px var(--anel)}
+.deg.p1 .av{--s:calc(min(32vw,210px) * var(--k,1));box-shadow:0 0 0 5px var(--gold),0 0 50px rgba(242,193,78,.5);animation:estoura .8s cubic-bezier(.2,1.6,.4,1) both;animation-delay:var(--d)}
 .ganhador{position:relative;display:inline-block}
-.ganhador svg{position:absolute;right:-12%;top:-14%;width:38%;height:59%;min-width:30px;min-height:46px;transform-origin:50% 0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));animation:medalha 1s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d) + .45s)}
+/* medalha pequena, como selo no canto de baixo da foto (não cobre o rosto) */
+.ganhador svg{position:absolute;right:-6%;bottom:-8%;width:26%;height:40%;min-width:26px;min-height:40px;transform-origin:50% 0;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));animation:medalha 1s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--d) + .45s)}
 .deg-nome{display:block;max-width:100%;font:400 clamp(17px,2.3vw,26px)/1.05 Anton,Impact,sans-serif;text-transform:uppercase;overflow-wrap:anywhere}
 .deg.p1 .deg-nome{font-size:clamp(24px,3.6vw,42px);color:var(--gold);text-shadow:0 2px 0 var(--gold-d),0 0 30px rgba(242,193,78,.45)}
 .deg-v{font-weight:800;font-size:clamp(12px,1.5vw,16px);opacity:.85;font-variant-numeric:tabular-nums}
