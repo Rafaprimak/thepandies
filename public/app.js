@@ -24,6 +24,22 @@ function avatar(nome, cls = "") {
   const img = f ? `<img src="assets/fotos/${encodeURIComponent(f)}" alt="" onerror="this.remove()">` : "";
   return `<span class="av ${cls}" style="--c:${c};--t:${t}">${esc(nome[0].toUpperCase())}${img}</span>`;
 }
+// cartão de atleta: laço no topo, faixa do uniforme e medalha que cai quando é escolhido
+function atleta(nome, { tag = "button", sel = false } = {}) {
+  const attrs = tag === "button" ? ` type="button" data-nome="${esc(nome)}" aria-pressed="${sel}"` : "";
+  return `<${tag} class="atleta${sel ? " sel" : ""}"${attrs}>
+    <svg class="laco" aria-hidden="true"><use href="#laco"/></svg>
+    <svg class="medalha" aria-hidden="true"><use href="#medalha"/></svg>
+    <span class="foto">${avatar(nome, "q")}</span>
+    <span class="nome">${esc(nome)}</span>
+    <span class="time">${sel ? "Meu voto" : "Panleaders Storm"}</span>
+  </${tag}>`;
+}
+
+/* ---------------- página inicial ---------------- */
+$("#medalhas").innerHTML = PERGUNTAS.map((q) => `<li><svg aria-hidden="true"><use href="#medalha"/></svg><b>${esc(q.titulo)}</b></li>`).join("");
+$("#n-cat").textContent = String(PERGUNTAS.length).padStart(2, "0");
+$("#n-atl").textContent = String(ATLETAS.length).padStart(2, "0");
 
 /* ---------------- navegação entre telas ---------------- */
 function mostrar(id) {
@@ -73,6 +89,7 @@ $("#comecar").addEventListener("click", () => {
   const ja = local.get("votou");
   if (ja) {
     $("#fim-titulo").textContent = `${ja}, você já votou!`;
+    $("#fim-cat").textContent = `${PERGUNTAS.length}/${PERGUNTAS.length}`;
     return mostrar("v-fim");
   }
   abrirQuem();
@@ -81,14 +98,14 @@ $("#comecar").addEventListener("click", () => {
 async function abrirQuem() {
   mostrar("v-quem");
   const grade = $("#grade-quem");
-  grade.innerHTML = ATLETAS.map((a) => `<button class="card" type="button" data-nome="${esc(a.nome)}">${avatar(a.nome)}${esc(a.nome)}</button>`).join("");
+  grade.innerHTML = ATLETAS.map((a) => atleta(a.nome)).join("");
   aviso($("#aviso-quem"), "");
   try {
     const { votaram } = await api("/api/status");
-    for (const b of grade.querySelectorAll(".card")) {
+    for (const b of grade.querySelectorAll(".atleta")) {
       if (votaram.includes(b.dataset.nome)) {
         b.disabled = true;
-        b.insertAdjacentHTML("beforeend", "<small>já votou</small>");
+        b.querySelector(".time").textContent = "Já votou";
       }
     }
   } catch {
@@ -96,7 +113,7 @@ async function abrirQuem() {
   }
 }
 $("#grade-quem").addEventListener("click", (e) => {
-  const b = e.target.closest(".card");
+  const b = e.target.closest(".atleta");
   if (!b || b.disabled) return;
   voto.eleitor = b.dataset.nome;
   voto.respostas = {};
@@ -109,28 +126,34 @@ function abrirPergunta() {
   const q = PERGUNTAS[voto.idx];
   const escolhido = voto.respostas[q.id];
   $("#q-passo").textContent = `Categoria ${voto.idx + 1} de ${PERGUNTAS.length}`;
-  $("#q-barra").style.width = `${(voto.idx / PERGUNTAS.length) * 100}%`;
+  $("#q-eleitor").innerHTML = `Juiz(a): <b>${esc(voto.eleitor)}</b>`;
+  desenharPips();
   $("#q-titulo").textContent = q.titulo;
   $("#q-frase").textContent = q.frase;
-  $("#grade-q").innerHTML = ATLETAS.map(
-    (a) => `<button class="card${a.nome === escolhido ? " sel" : ""}" type="button" data-nome="${esc(a.nome)}" aria-pressed="${a.nome === escolhido}">${avatar(a.nome)}${esc(a.nome)}</button>`
-  ).join("");
+  $("#grade-q").innerHTML = ATLETAS.map((a) => atleta(a.nome, { sel: a.nome === escolhido })).join("");
   $("#q-prox").disabled = !escolhido;
   $("#q-prox").textContent = voto.editando ? "Voltar para a revisão" : voto.idx === PERGUNTAS.length - 1 ? "Revisar votos" : "Próxima";
   mostrar("v-pergunta");
 }
+function desenharPips() {
+  $("#q-pips").innerHTML = PERGUNTAS.map(
+    (q, i) => `<svg class="${voto.respostas[q.id] ? "ok" : ""}${i === voto.idx ? " agora" : ""}"><use href="#trofeu"/></svg>`
+  ).join("");
+}
 let avancando;
 $("#grade-q").addEventListener("click", (e) => {
-  const b = e.target.closest(".card");
+  const b = e.target.closest(".atleta");
   if (!b) return;
   voto.respostas[PERGUNTAS[voto.idx].id] = b.dataset.nome;
-  $("#grade-q").querySelectorAll(".card").forEach((c) => {
+  $("#grade-q").querySelectorAll(".atleta").forEach((c) => {
     c.classList.toggle("sel", c === b);
     c.setAttribute("aria-pressed", c === b);
+    c.querySelector(".time").textContent = c === b ? "Meu voto" : "Panleaders Storm";
   });
+  desenharPips();
   $("#q-prox").disabled = false;
   clearTimeout(avancando);
-  avancando = setTimeout(proxima, 380);
+  avancando = setTimeout(proxima, 650);
 });
 function proxima() {
   clearTimeout(avancando);
@@ -149,9 +172,10 @@ $("#q-voltar").addEventListener("click", () => {
 
 function abrirRevisao() {
   voto.editando = false;
-  $("#r-quem").textContent = `Votando como ${voto.eleitor}`;
+  $("#r-juiz").textContent = voto.eleitor;
+  $("#r-ass").textContent = voto.eleitor;
   $("#lista-revisao").innerHTML = PERGUNTAS.map(
-    (q, i) => `<li><button type="button" data-i="${i}">${avatar(voto.respostas[q.id], "p")}<span class="cat">${esc(q.titulo)}<b>${esc(voto.respostas[q.id])}</b></span></button></li>`
+    (q, i) => `<li><button type="button" data-i="${i}"><span class="n">${i + 1}</span><span class="cat">${esc(q.titulo)}</span>${avatar(voto.respostas[q.id], "p")}<span class="esc">${esc(voto.respostas[q.id])}</span></button></li>`
   ).join("");
   aviso($("#aviso-envio"), "");
   $("#enviar").disabled = false;
@@ -172,7 +196,8 @@ $("#enviar").addEventListener("click", async () => {
   try {
     await api("/api/vote", { eleitor: voto.eleitor, aparelho, respostas: voto.respostas });
     local.set("votou", voto.eleitor);
-    $("#fim-titulo").textContent = `Valeu, ${voto.eleitor}! Votos registrados.`;
+    $("#fim-titulo").textContent = `Rotina cravada, ${voto.eleitor}!`;
+    $("#fim-cat").textContent = `${PERGUNTAS.length}/${PERGUNTAS.length}`;
     mostrar("v-fim");
   } catch (err) {
     aviso($("#aviso-envio"), err.message);
@@ -355,7 +380,7 @@ function montarSlides({ total, ranking }) {
     { tema: "t-black", html: `<div class="slide">
         <img class="logo-s in" src="assets/logo.png" alt="">
         <p class="k in" ${d(2)}>Senhoras e senhores, bem-vindos ao</p>
-        <h1 class="in" ${d(3)}>The Pandies ${EDICAO}</h1>
+        <div class="placar in" ${d(3)}><div class="placar-tela"><span class="p-nome led">The Pandies</span></div></div>
         <p class="dica in" ${d(6)}>Toque, clique ou use a seta → para avançar</p></div>` },
     { tema: "t-red", contar: total, html: `<div class="slide">
         <p class="k in">Este ano</p>
@@ -379,7 +404,7 @@ function montarSlides({ total, ranking }) {
     slides.push({ tema: "t-black", html: `<div class="slide">
         <p class="k in">${esc(q.titulo)}</p>
         <h2 class="in" ${d(1)}>${indicados.length > 1 ? "Os indicados são…" : "Só teve um indicado…"}</h2>
-        <div class="indicados">${indicados.map((x, j) => `<div class="in" ${d(j * 3 + 4)}>${avatar(x.nome)}${esc(x.nome)}</div>`).join("")}</div></div>` });
+        <div class="indicados">${indicados.map((x, j) => `<div class="in" ${d(j * 3 + 4)}>${atleta(x.nome, { tag: "div" })}</div>`).join("")}</div></div>` });
 
     const max = r[0].votos;
     const vencedores = r.filter((x) => x.votos === max);
@@ -394,7 +419,7 @@ function montarSlides({ total, ranking }) {
         </div>
         <div class="vence">
           ${vencedores.length > 1 ? `<p class="k">Empate!</p>` : ""}
-          <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">${vencedores.map((x) => avatar(x.nome, "g")).join("")}</div>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">${vencedores.map((x) => `<span class="ganhador">${avatar(x.nome, "g")}<svg aria-hidden="true"><use href="#medalha"/></svg></span>`).join("")}</div>
           <h1>${nomes}</h1>
           <p class="votos">${max} ${max === 1 ? "voto" : "votos"} · ${pct}% da galera</p>
           <ol class="rank">${r.slice(0, 5).map((x) => `<li><span>${esc(x.nome)}</span><span class="b"><i data-w="${(x.votos / max) * 100}"></i></span><span class="v">${x.votos}</span></li>`).join("")}</ol>
@@ -402,7 +427,7 @@ function montarSlides({ total, ranking }) {
   });
 
   slides.push({ tema: "t-red", html: `<div class="slide">
-      <img class="foto-s in" src="assets/time.png" alt="Time Panleaders">
+      <img class="foto-s in" src="assets/time.jpg" alt="Time Panleaders">
       <h2 class="in" ${d(2)}>Obrigado, Panleaders Storm</h2>
       <p class="in" ${d(3)}>Nos vemos no The Pandies ${+EDICAO + 1}.</p></div>` });
 

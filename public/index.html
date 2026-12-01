@@ -4,50 +4,66 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Pandies 2026</title>
-<meta name="description" content="Premiação anual da Panleaders Storm. Vote nos destaques do ano.">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="description" content="Premiação anual da Panleaders Storm. Vote nos destaques da temporada.">
+<meta name="theme-color" content="#000000">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- Troféu "Pandie": definido uma vez, usado com <use href="#trofeu"> -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <linearGradient id="ouro" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#8a6209"/><stop offset=".35" stop-color="#ffe9a3"/><stop offset=".55" stop-color="#f2c14e"/><stop offset="1" stop-color="#9c700c"/>
+      <stop offset="0" stop-color="#7a5507"/><stop offset=".32" stop-color="#ffe9a3"/><stop offset=".55" stop-color="#f2c14e"/><stop offset="1" stop-color="#8f6609"/>
     </linearGradient>
     <linearGradient id="base" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#7d0c16"/><stop offset=".4" stop-color="#e3192b"/><stop offset="1" stop-color="#6b0a12"/>
+      <stop offset="0" stop-color="#6e0a13"/><stop offset=".4" stop-color="#d81a2b"/><stop offset="1" stop-color="#5c0810"/>
     </linearGradient>
+
+    <!-- Troféu "Pandie": panda dourado com pompom sobre base vermelha -->
     <symbol id="trofeu" viewBox="0 0 120 230">
-      <!-- pompom erguido -->
-      <path d="M71 96 L88 52" stroke="url(#ouro)" stroke-width="9" stroke-linecap="round"/>
-      <g fill="url(#ouro)"><circle cx="91" cy="40" r="13"/><circle cx="82" cy="33" r="7"/><circle cx="100" cy="31" r="7"/><circle cx="102" cy="45" r="6"/><circle cx="91" cy="26" r="6"/></g>
-      <!-- braço baixo -->
-      <path d="M48 98 L36 128" stroke="url(#ouro)" stroke-width="9" stroke-linecap="round"/>
-      <!-- pernas -->
-      <rect x="45" y="140" width="12" height="34" rx="6" fill="url(#ouro)"/>
-      <rect x="63" y="140" width="12" height="34" rx="6" fill="url(#ouro)"/>
-      <!-- corpo -->
-      <ellipse cx="60" cy="118" rx="22" ry="30" fill="url(#ouro)"/>
-      <ellipse cx="60" cy="122" rx="12" ry="17" fill="#ffe9a3" opacity=".35"/>
-      <!-- cabeça de panda -->
-      <circle cx="43" cy="57" r="9" fill="#9c700c"/><circle cx="77" cy="57" r="9" fill="#9c700c"/>
-      <circle cx="60" cy="74" r="21" fill="url(#ouro)"/>
-      <ellipse cx="51" cy="73" rx="6" ry="7.5" fill="#9c700c" transform="rotate(-20 51 73)"/>
-      <ellipse cx="69" cy="73" rx="6" ry="7.5" fill="#9c700c" transform="rotate(20 69 73)"/>
-      <circle cx="52" cy="72" r="2" fill="#fff3c4"/><circle cx="68" cy="72" r="2" fill="#fff3c4"/>
-      <ellipse cx="60" cy="83" rx="4" ry="2.6" fill="#9c700c"/>
-      <!-- degrau dourado + base vermelha -->
+      <path d="M78 104 L93 60" stroke="url(#ouro)" stroke-width="11" stroke-linecap="round"/>
+      <g fill="url(#ouro)"><circle cx="97" cy="45" r="14"/><circle cx="86" cy="36" r="8"/><circle cx="107" cy="34" r="8"/><circle cx="109" cy="50" r="7"/><circle cx="96" cy="28" r="7"/></g>
+      <path d="M42 106 L31 132" stroke="url(#ouro)" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="29" cy="138" r="8" fill="url(#ouro)"/>
+      <rect x="43" y="146" width="14" height="28" rx="7" fill="url(#ouro)"/>
+      <rect x="63" y="146" width="14" height="28" rx="7" fill="url(#ouro)"/>
+      <ellipse cx="60" cy="123" rx="27" ry="29" fill="url(#ouro)"/>
+      <ellipse cx="60" cy="128" rx="15" ry="17" fill="#fff3c4" opacity=".3"/>
+      <circle cx="38" cy="52" r="11" fill="#8f6609"/><circle cx="82" cy="52" r="11" fill="#8f6609"/>
+      <circle cx="60" cy="74" r="26" fill="url(#ouro)"/>
+      <ellipse cx="49" cy="74" rx="7" ry="9.5" fill="#8f6609" transform="rotate(-25 49 74)"/>
+      <ellipse cx="71" cy="74" rx="7" ry="9.5" fill="#8f6609" transform="rotate(25 71 74)"/>
+      <circle cx="50" cy="73" r="2.4" fill="#fff3c4"/><circle cx="70" cy="73" r="2.4" fill="#fff3c4"/>
+      <ellipse cx="60" cy="86" rx="4.6" ry="3.2" fill="#8f6609"/>
+      <path d="M55 91 Q60 95 65 91" stroke="#8f6609" stroke-width="2" fill="none" stroke-linecap="round"/>
       <rect x="26" y="172" width="68" height="10" rx="2" fill="url(#ouro)"/>
       <rect x="18" y="182" width="84" height="46" rx="3" fill="url(#base)"/>
-      <rect x="18" y="182" width="84" height="4" fill="#ff5a66" opacity=".5"/>
+      <rect x="18" y="182" width="84" height="4" fill="#ff5a66" opacity=".45"/>
       <rect x="34" y="196" width="52" height="18" rx="2" fill="url(#ouro)"/>
-      <rect x="40" y="202" width="40" height="2" fill="#8a6209" opacity=".7"/><rect x="44" y="207" width="32" height="2" fill="#8a6209" opacity=".7"/>
+      <rect x="40" y="202" width="40" height="2" fill="#7a5507" opacity=".7"/><rect x="44" y="207" width="32" height="2" fill="#7a5507" opacity=".7"/>
+    </symbol>
+
+    <!-- Medalha com fita (a cor da fita vem de --fita / --fita2) -->
+    <symbol id="medalha" viewBox="0 0 40 62">
+      <path d="M3 0h12l10 31H13z" fill="var(--fita,#d81a2b)"/>
+      <path d="M37 0H25L15 31h12z" fill="var(--fita2,#9e0f1c)"/>
+      <path d="M7 0h2.4l10 31H17z" fill="#fff" opacity=".75"/>
+      <circle cx="20" cy="44" r="16.5" fill="url(#ouro)"/>
+      <circle cx="20" cy="44" r="12" fill="none" stroke="#8f6609" stroke-width="1.4"/>
+      <path d="M20 36.4l2.3 4.7 5.2.8-3.8 3.6.9 5.1-4.6-2.4-4.6 2.4.9-5.1-3.8-3.6 5.2-.8z" fill="#8f6609"/>
+    </symbol>
+
+    <!-- Laço de cheer -->
+    <symbol id="laco" viewBox="0 0 64 36">
+      <path d="M29 20 L19 35 L25.5 33 L30.5 24Z M35 20 L45 35 L38.5 33 L33.5 24Z" fill="#9e0f1c"/>
+      <path d="M32 16 C22 -1 3 0 2.5 14 C2 28 20 28 32 18Z" fill="#d81a2b"/>
+      <path d="M32 16 C42 -1 61 0 61.5 14 C62 28 44 28 32 18Z" fill="#d81a2b"/>
+      <path d="M9 9 C13 5 19 6 24 11 M55 9 C51 5 45 6 40 11" stroke="#fff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>
+      <rect x="27" y="10.5" width="10" height="13" rx="4" fill="#9e0f1c"/>
     </symbol>
   </defs>
 </svg>
@@ -61,73 +77,116 @@
 
   <!-- ===================== INÍCIO ===================== -->
   <section class="view" id="v-inicio">
-    <div class="hero band">
-      <img class="logo" src="assets/logo.png" alt="Panleaders Cheerleaders e Storm">
-      <div class="hero-txt">
-        <p class="sobre">Premiação anual Panleaders Storm · temporada 2026</p>
-        <h1 class="mega">The <span>Pandies</span></h1>
-        <p class="lead">A cerimônia mais prestigiada (e menos oficial) do cheer. Oito categorias, um troféu de panda dourado e zero chance de recurso.</p>
-        <button class="btn" id="comecar" type="button">Começar a votação</button>
-        <p class="nota">Cada atleta vota uma vez só. Os resultados ficam em segredo até a cerimônia.</p>
+    <div class="arena">
+      <div class="hero-topo band">
+        <img class="logo" src="assets/logo.png" alt="Panleaders Cheerleaders e Storm">
+        <div class="hero-meio">
+          <div class="placar" role="img" aria-label="The Pandies, temporada 2026, 8 categorias, 17 atletas">
+            <div class="placar-tela">
+              <span class="p-the led">The</span>
+              <span class="p-nome led">Pandies</span>
+            </div>
+            <div class="placar-celulas">
+              <div><small>Temporada</small><b class="led verm">2026</b></div>
+              <div><small>Categorias</small><b class="led verm" id="n-cat">08</b></div>
+              <div><small>Atletas</small><b class="led verm" id="n-atl">17</b></div>
+            </div>
+          </div>
+          <div class="cta">
+            <button class="btn" id="comecar" type="button">Entrar no tapete e votar</button>
+            <p class="nota">Um voto por atleta. O resultado só sai na cerimônia.</p>
+          </div>
+        </div>
       </div>
-      <svg class="trofeu-hero" aria-hidden="true"><use href="#trofeu"/></svg>
+      <div class="hero-foto">
+        <img src="assets/time.jpg" alt="Time Panleaders reunido com as medalhas no Legacy Cheer Champion">
+      </div>
     </div>
-    <figure class="foto-time band">
-      <div class="moldura"><img src="assets/time.png" alt="Time Panleaders reunido com as medalhas no Legacy Cheer Champion"></div>
-      <figcaption>Panleaders · Legacy Cheer Champion 2026</figcaption>
-    </figure>
-    <footer class="rodape band"><a href="#organizacao">Área da organização</a></footer>
+
+    <section class="premios band" aria-labelledby="t-premios">
+      <div class="premios-cab">
+        <h2 id="t-premios">Medalhas em jogo</h2>
+        <p>A premiação mais prestigiada (e menos oficial) do cheer. Sem recurso, sem recontagem, sem dedução.</p>
+      </div>
+      <ol class="varal" id="medalhas"></ol>
+    </section>
+
+    <footer class="rodape band">
+      <span>The Pandies · Panleaders Storm</span>
+      <a href="#organizacao">Área da organização</a>
+    </footer>
   </section>
 
   <!-- ===================== QUEM É VOCÊ ===================== -->
-  <section class="view band" id="v-quem" hidden>
+  <section class="view band tela" id="v-quem" hidden>
     <div class="topo">
       <button class="voltar" type="button" data-ir="v-inicio">Voltar</button>
     </div>
-    <h2 class="titulo">Antes de tudo: quem é você?</h2>
-    <p class="lead">Seu nome fica travado depois que você votar.</p>
+    <h2 class="titulo">Quem é você?</h2>
+    <p class="lead">Escolha o seu nome. Depois que você votar, ele sai da chamada e ninguém mais usa.</p>
     <div class="grade" id="grade-quem"></div>
     <p class="aviso" id="aviso-quem" hidden></p>
   </section>
 
   <!-- ===================== PERGUNTA ===================== -->
-  <section class="view band" id="v-pergunta" hidden>
-    <div class="topo">
+  <section class="view tela" id="v-pergunta" hidden>
+    <div class="barra-sumula">
       <button class="voltar" type="button" id="q-voltar">Voltar</button>
+      <span class="eleitor" id="q-eleitor"></span>
+      <div class="pips" id="q-pips" aria-hidden="true"></div>
       <span class="passo" id="q-passo"></span>
     </div>
-    <div class="barra"><i id="q-barra"></i></div>
-    <div class="q-cab">
-      <svg class="trofeu-mini" aria-hidden="true"><use href="#trofeu"/></svg>
-      <div>
-        <p class="sobre">O Pandie de</p>
-        <h2 class="titulo" id="q-titulo"></h2>
-        <p class="frase" id="q-frase"></p>
+    <div class="band q-corpo">
+      <div class="q-cab">
+        <svg class="trofeu-mini" aria-hidden="true"><use href="#trofeu"/></svg>
+        <div>
+          <p class="sobre">O Pandie de</p>
+          <h2 class="titulo" id="q-titulo"></h2>
+          <p class="frase" id="q-frase"></p>
+        </div>
       </div>
+      <div class="grade" id="grade-q"></div>
+      <div class="acoes"><button class="btn" id="q-prox" type="button" disabled>Próxima</button></div>
     </div>
-    <div class="grade" id="grade-q"></div>
-    <div class="acoes"><button class="btn" id="q-prox" type="button" disabled>Próxima</button></div>
   </section>
 
-  <!-- ===================== REVISÃO ===================== -->
-  <section class="view band" id="v-revisao" hidden>
-    <div class="topo"><span class="passo" id="r-quem"></span></div>
-    <h2 class="titulo">Confere antes de mandar</h2>
-    <p class="lead">Toque numa categoria para trocar o voto.</p>
-    <ol class="revisao" id="lista-revisao"></ol>
+  <!-- ===================== REVISÃO (súmula) ===================== -->
+  <section class="view band tela" id="v-revisao" hidden>
+    <div class="prancheta">
+      <div class="folha">
+        <div class="folha-cab">
+          <span>Súmula</span>
+          <b>The Pandies 2026</b>
+        </div>
+        <p class="folha-juiz">Juiz(a): <b id="r-juiz"></b></p>
+        <p class="folha-dica">Confere a súmula. Toque numa linha para trocar o voto.</p>
+        <ol class="folha-lista" id="lista-revisao"></ol>
+        <div class="assinatura">
+          <span class="ass" id="r-ass"></span>
+          <small>Assinatura do(a) juiz(a)</small>
+        </div>
+      </div>
+    </div>
     <p class="aviso" id="aviso-envio" hidden></p>
-    <div class="acoes"><button class="btn" id="enviar" type="button">Enviar meus votos</button></div>
+    <div class="acoes centro-acoes"><button class="btn" id="enviar" type="button">Entregar a súmula</button></div>
   </section>
 
   <!-- ===================== FIM ===================== -->
-  <section class="view band centro" id="v-fim" hidden>
-    <svg class="trofeu-grande" aria-hidden="true"><use href="#trofeu"/></svg>
-    <h2 class="titulo" id="fim-titulo">Votos registrados!</h2>
-    <p class="lead">Os vencedores só serão revelados na cerimônia do The Pandies. Até lá, bico calado.</p>
+  <section class="view band fim" id="v-fim" hidden>
+    <div class="placar placar-fim" role="img" aria-label="Hit zero: voto entregue sem deduções">
+      <div class="placar-tela"><span class="p-nome led">Hit zero</span></div>
+      <div class="placar-celulas">
+        <div><small>Deduções</small><b class="led verm">0</b></div>
+        <div><small>Categorias</small><b class="led verm" id="fim-cat">8/8</b></div>
+      </div>
+    </div>
+    <h2 class="titulo" id="fim-titulo">Rotina cravada!</h2>
+    <p class="lead">Seu voto foi entregue. Os vencedores só aparecem na cerimônia do The Pandies. Até lá, bico calado.</p>
+    <button class="voltar" type="button" data-ir="v-inicio">Voltar ao início</button>
   </section>
 
   <!-- ===================== LOGIN ===================== -->
-  <section class="view band" id="v-login" hidden>
+  <section class="view band tela" id="v-login" hidden>
     <div class="topo"><button class="voltar" type="button" data-ir="v-inicio">Voltar</button></div>
     <h2 class="titulo">Área da organização</h2>
     <form id="form-login" class="cartao login">
@@ -139,7 +198,7 @@
   </section>
 
   <!-- ===================== PAINEL ===================== -->
-  <section class="view band" id="v-painel" hidden>
+  <section class="view band tela" id="v-painel" hidden>
     <div class="topo"><button class="voltar" type="button" id="sair">Sair</button></div>
     <h2 class="titulo">Organização</h2>
     <div class="painel">
@@ -158,7 +217,7 @@
   </section>
 
   <!-- ===================== ANÁLISE ===================== -->
-  <section class="view band" id="v-admin" hidden>
+  <section class="view band tela" id="v-admin" hidden>
     <div class="topo">
       <button class="voltar" type="button" data-ir="v-painel">Voltar</button>
       <button class="mini" type="button" id="atualizar">Atualizar</button>
