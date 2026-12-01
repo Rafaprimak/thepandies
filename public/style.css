@@ -128,12 +128,44 @@ button.atleta:hover{transform:translateY(-4px);border-color:#4a4a4e}
 .eleitor{font-weight:700;font-size:14px;white-space:nowrap}
 .eleitor b{color:var(--gold)}
 .pips{display:flex;gap:4px;margin-left:auto}
-.pips svg{width:13px;height:25px;opacity:.22;transition:opacity .2s,transform .2s}
+.pips svg{width:16px;height:23px;opacity:.22;transition:opacity .2s,transform .2s}
 .pips svg.ok{opacity:1}
-.pips svg.agora{opacity:1;transform:translateY(-3px) scale(1.15)}
-.q-corpo{padding-top:clamp(18px,3vw,36px)}
+.pips svg.agora{opacity:1;transform:translateY(-2px) scale(1.2)}
+.q-corpo{padding-top:clamp(18px,3vw,36px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 120px)}
 .q-cab{display:flex;gap:18px;align-items:center;margin-bottom:18px}
-.trofeu-mini{flex:0 0 auto;width:56px;height:108px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.trofeu-mini{flex:0 0 auto;width:64px;height:92px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.q-corpo.chega .q-cab{animation:sobe .5s cubic-bezier(.2,.8,.2,1) both}
+.q-corpo.chega .atleta{animation:sobe .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 28ms + 80ms)}
+.q-corpo.volta{animation:daesq .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes daesq{from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+
+/* barra fixa embaixo: mostra o voto atual e o botão de avançar */
+.rodape-voto{position:fixed;z-index:30;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;
+  padding:10px max(5vw,16px) calc(env(safe-area-inset-bottom,0px) + 10px);background:rgba(8,8,9,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--linha)}
+.meu-voto{flex:1;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mudo);min-height:44px}
+.meu-voto .av{width:40px;height:40px;font-size:19px;box-shadow:0 0 0 2px var(--gold)}
+.meu-voto b{display:block;color:var(--ink);font:400 20px/1.05 Anton,Impact,sans-serif;text-transform:uppercase}
+.meu-voto .vazio{font-size:14px}
+.rodape-voto .btn{flex:0 0 auto;padding:14px 20px;font-size:16px}
+.btn.pulsa{animation:pulsa-btn .5s ease-out}
+@keyframes pulsa-btn{40%{transform:scale(1.06)}}
+
+/* cortina entre categorias */
+.troca{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:24px;color:#fff;text-align:center;
+  background:radial-gradient(90% 60% at 50% 35%,#ef2a3a,#7a0b15);clip-path:inset(100% 0 0 0);transition:clip-path .4s cubic-bezier(.7,0,.3,1)}
+.troca.entra{clip-path:inset(0 0 0 0)}
+.troca.entra.sai{clip-path:inset(0 0 100% 0)}
+.troca-in{display:flex;flex-direction:column;align-items:center;gap:12px}
+.troca-n{font-weight:800;font-size:16px;opacity:.9}
+.troca-tr{width:96px;height:137px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
+.troca-t{font:400 clamp(40px,11vw,84px)/.95 Anton,Impact,sans-serif;text-transform:uppercase;max-width:12ch}
+.troca.entra .troca-in>*{animation:sobe .5s cubic-bezier(.2,.8,.2,1) both}
+.troca.entra .troca-tr{animation-delay:.08s}
+.troca.entra .troca-t{animation-delay:.16s}
+.troca-pips{display:flex;gap:6px;margin-top:6px}
+.troca-pips i{width:22px;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+.troca-pips i.ok{background:#fff}
+.troca-pips i.agora{background:var(--gold)}
 
 /* ---------- súmula na prancheta ---------- */
 .prancheta{position:relative;max-width:660px;margin:26px auto 0;padding:40px 14px 14px;border-radius:16px;background:linear-gradient(160deg,#2b2b2e,#161618);box-shadow:0 30px 60px rgba(0,0,0,.6)}
@@ -175,7 +207,7 @@ button.atleta:hover{transform:translateY(-4px);border-color:#4a4a4e}
 .painel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:10px}
 .opcao{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:16px;row-gap:4px;text-align:left;align-items:start;background:var(--chao);border:2px solid var(--linha);border-radius:14px;padding:20px}
 .opcao:hover{border-color:var(--gold)}
-.opcao svg{grid-row:span 2;width:44px;height:84px;color:var(--gold)}
+.opcao svg{grid-row:span 2;width:52px;height:74px;color:var(--gold)}
 .opcao strong{font:400 26px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
 .opcao span{color:var(--mudo);font-size:15px}
 .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:8px 0 12px}
@@ -204,6 +236,7 @@ button.atleta:hover{transform:translateY(-4px);border-color:#4a4a4e}
 
 /* ---------- botão de som ---------- */
 .som{position:fixed;z-index:60;bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:calc(env(safe-area-inset-right,0px) + 14px);width:46px;height:46px;border-radius:50%;border:1px solid var(--linha);background:rgba(0,0,0,.85);display:grid;place-items:center;color:var(--gold)}
+body[data-tela="v-pergunta"] .som{display:none}
 .som .mudo{display:none}
 .som.off .mudo{display:block}
 .som.off .onda{display:none}
@@ -229,7 +262,7 @@ button.atleta:hover{transform:translateY(-4px);border-color:#4a4a4e}
 .slide .dica{font-size:14px;opacity:.6;margin-top:18px}
 .slide .logo-s{width:min(80vw,520px);filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
 .slide .foto-s{width:min(88vw,820px);border:8px solid var(--gold);border-radius:4px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
-.slide svg.tr{width:clamp(80px,11vw,130px);height:clamp(150px,21vw,250px);filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
+.slide svg.tr{width:clamp(100px,13vw,160px);height:clamp(143px,18.6vw,229px);filter:drop-shadow(0 14px 20px rgba(0,0,0,.45))}
 .slide .placar{max-width:760px}
 .slide .placar .placar-tela{align-items:center}
 
@@ -286,25 +319,47 @@ button.atleta:hover{transform:translateY(-4px);border-color:#4a4a4e}
   .hero-foto{margin-top:-6px}
   .hero-foto img{aspect-ratio:4/3;object-position:50% 70%}
   .premios-cab{grid-template-columns:1fr;gap:8px;margin-bottom:18px}
-  .grade{grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 9px}
-  .atleta{padding:18px 6px 10px}
-  .av.q{aspect-ratio:5/4}
-  .atleta .laco{width:40px;height:22px;margin-left:-20px;top:-12px}
-  .atleta .medalha{width:24px;height:38px;right:3px}
-  .atleta .nome{font-size:17px;margin-top:8px}
-  .atleta .time{font-size:10px}
-  .barra-sumula{gap:10px;flex-wrap:wrap}
-  .barra-sumula .passo{display:none}
-  .q-cab{gap:12px}
-  .trofeu-mini{width:40px;height:78px}
+  /* celular: 4 cartões por linha para a categoria inteira caber quase sem rolar */
+  .grade{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 7px;padding-top:12px}
+  .atleta{padding:13px 4px 7px;border-radius:10px}
+  .atleta::before{height:5px;border-radius:10px 10px 0 0}
+  .av.q{border-radius:7px;font-size:30px}
+  .atleta .laco{width:32px;height:18px;margin-left:-16px;top:-10px}
+  .atleta .medalha{width:20px;height:31px;right:1px;top:-6px}
+  .atleta .nome{font-size:15px;margin-top:6px}
+  .atleta .time{display:none}
+  .atleta.sel .time,.atleta:disabled .time{display:block;font-size:10px;margin-top:2px}
+  .barra-sumula{gap:8px;padding-block:8px}
+  .barra-sumula .voltar{padding:6px 12px;min-height:36px;font-size:13px}
+  .eleitor{font-size:13px}
+  .pips{gap:2px}
+  .pips svg{width:12px;height:17px}
+  .passo{font-size:12px}
+  .q-corpo{padding-top:16px}
+  .q-cab{gap:12px;margin-bottom:8px}
+  .q-cab .titulo{font-size:clamp(30px,9vw,40px)}
+  .q-cab .frase{font-size:14px}
+  .q-cab .sobre{font-size:13px}
+  .trofeu-mini{width:44px;height:63px}
+  .rodape-voto{gap:10px}
+  .rodape-voto .btn{padding:13px 16px;font-size:15px}
+  .meu-voto .av{width:36px;height:36px}
+  .meu-voto b{font-size:18px}
   .acoes .btn{width:100%}
-  .folha-lista button{grid-template-columns:1.4em minmax(0,1fr) auto;gap:10px}
-  .folha-lista .av{display:none}
+  .folha-lista button{grid-template-columns:1.3em minmax(0,1fr) auto auto;gap:8px}
+  .folha-lista .cat{font-size:13px}
+  .folha-lista .esc{font-size:17px}
+  .indicados{gap:12px}
+  .indicados .atleta{width:min(28vw,150px)}
+  .indicados .atleta .nome{font-size:18px}
   .rank li{grid-template-columns:6em minmax(0,1fr) 2em;font-size:14px}
 }
 @media (max-width:420px){
-  .pips svg{width:10px;height:20px}
   .varal{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:350px){
+  .grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pips{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}

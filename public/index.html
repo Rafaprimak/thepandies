@@ -23,28 +23,31 @@
       <stop offset="0" stop-color="#6e0a13"/><stop offset=".4" stop-color="#d81a2b"/><stop offset="1" stop-color="#5c0810"/>
     </linearGradient>
 
-    <!-- Troféu "Pandie": panda dourado com pompom sobre base vermelha -->
-    <symbol id="trofeu" viewBox="0 0 120 230">
-      <path d="M78 104 L93 60" stroke="url(#ouro)" stroke-width="11" stroke-linecap="round"/>
-      <g fill="url(#ouro)"><circle cx="97" cy="45" r="14"/><circle cx="86" cy="36" r="8"/><circle cx="107" cy="34" r="8"/><circle cx="109" cy="50" r="7"/><circle cx="96" cy="28" r="7"/></g>
-      <path d="M42 106 L31 132" stroke="url(#ouro)" stroke-width="11" stroke-linecap="round"/>
-      <circle cx="29" cy="138" r="8" fill="url(#ouro)"/>
-      <rect x="43" y="146" width="14" height="28" rx="7" fill="url(#ouro)"/>
-      <rect x="63" y="146" width="14" height="28" rx="7" fill="url(#ouro)"/>
-      <ellipse cx="60" cy="123" rx="27" ry="29" fill="url(#ouro)"/>
-      <ellipse cx="60" cy="128" rx="15" ry="17" fill="#fff3c4" opacity=".3"/>
-      <circle cx="38" cy="52" r="11" fill="#8f6609"/><circle cx="82" cy="52" r="11" fill="#8f6609"/>
-      <circle cx="60" cy="74" r="26" fill="url(#ouro)"/>
-      <ellipse cx="49" cy="74" rx="7" ry="9.5" fill="#8f6609" transform="rotate(-25 49 74)"/>
-      <ellipse cx="71" cy="74" rx="7" ry="9.5" fill="#8f6609" transform="rotate(25 71 74)"/>
-      <circle cx="50" cy="73" r="2.4" fill="#fff3c4"/><circle cx="70" cy="73" r="2.4" fill="#fff3c4"/>
-      <ellipse cx="60" cy="86" rx="4.6" ry="3.2" fill="#8f6609"/>
-      <path d="M55 91 Q60 95 65 91" stroke="#8f6609" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <rect x="26" y="172" width="68" height="10" rx="2" fill="url(#ouro)"/>
-      <rect x="18" y="182" width="84" height="46" rx="3" fill="url(#base)"/>
-      <rect x="18" y="182" width="84" height="4" fill="#ff5a66" opacity=".45"/>
-      <rect x="34" y="196" width="52" height="18" rx="2" fill="url(#ouro)"/>
-      <rect x="40" y="202" width="40" height="2" fill="#7a5507" opacity=".7"/><rect x="44" y="207" width="32" height="2" fill="#7a5507" opacity=".7"/>
+    <!-- Troféu "Pandie": taça dourada clássica com o emblema do panda e base vermelha -->
+    <symbol id="trofeu" viewBox="0 0 140 200">
+      <path d="M33 38 C6 38 4 84 42 92" stroke="url(#ouro)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M107 38 C134 38 136 84 98 92" stroke="url(#ouro)" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <path d="M28 28 H112 V50 C112 88 93 108 70 110 C47 108 28 88 28 50 Z" fill="url(#ouro)"/>
+      <rect x="23" y="21" width="94" height="11" rx="5" fill="url(#ouro)"/>
+      <rect x="27" y="23" width="86" height="2.5" rx="1" fill="#fff6d0" opacity=".7"/>
+      <path d="M39 38 C39 66 46 88 58 100" stroke="#fff6d0" stroke-width="4" fill="none" opacity=".45" stroke-linecap="round"/>
+      <!-- emblema: cabeça de panda -->
+      <circle cx="56.5" cy="48.5" r="6.5" fill="#141414"/><circle cx="83.5" cy="48.5" r="6.5" fill="#141414"/>
+      <circle cx="70" cy="63" r="18" fill="#f7f4ec" stroke="#8f6609" stroke-width="2.5"/>
+      <ellipse cx="63" cy="62" rx="4.6" ry="6" fill="#141414" transform="rotate(-28 63 62)"/>
+      <ellipse cx="77" cy="62" rx="4.6" ry="6" fill="#141414" transform="rotate(28 77 62)"/>
+      <circle cx="63.6" cy="61" r="1.5" fill="#fff"/><circle cx="76.4" cy="61" r="1.5" fill="#fff"/>
+      <ellipse cx="70" cy="70" rx="3" ry="2" fill="#141414"/>
+      <path d="M67 73.5 Q70 76 73 73.5" stroke="#141414" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <!-- haste -->
+      <path d="M62 108 H78 L75 128 H65 Z" fill="url(#ouro)"/>
+      <ellipse cx="70" cy="119" rx="11" ry="4.5" fill="url(#ouro)"/>
+      <rect x="50" y="127" width="40" height="9" rx="2" fill="url(#ouro)"/>
+      <!-- base -->
+      <rect x="34" y="136" width="72" height="56" rx="3" fill="url(#base)"/>
+      <rect x="34" y="136" width="72" height="4" fill="#ff5a66" opacity=".45"/>
+      <rect x="46" y="152" width="48" height="24" rx="2" fill="url(#ouro)"/>
+      <rect x="52" y="160" width="36" height="2.4" fill="#7a5507" opacity=".7"/><rect x="57" y="166" width="26" height="2.4" fill="#7a5507" opacity=".7"/>
     </symbol>
 
     <!-- Medalha com fita (a cor da fita vem de --fita / --fita2) -->
@@ -146,9 +149,22 @@
         </div>
       </div>
       <div class="grade" id="grade-q"></div>
-      <div class="acoes"><button class="btn" id="q-prox" type="button" disabled>Próxima</button></div>
+    </div>
+    <div class="rodape-voto">
+      <div class="meu-voto" id="q-meu" aria-live="polite"></div>
+      <button class="btn" id="q-prox" type="button" disabled>Próxima categoria</button>
     </div>
   </section>
+
+  <!-- cortina que aparece toda vez que muda de categoria -->
+  <div class="troca" id="troca" hidden aria-live="polite">
+    <div class="troca-in">
+      <span class="troca-n" id="troca-n"></span>
+      <svg class="troca-tr" aria-hidden="true"><use href="#trofeu"/></svg>
+      <strong class="troca-t" id="troca-t"></strong>
+      <span class="troca-pips" id="troca-pips" aria-hidden="true"></span>
+    </div>
+  </div>
 
   <!-- ===================== REVISÃO (súmula) ===================== -->
   <section class="view band tela" id="v-revisao" hidden>

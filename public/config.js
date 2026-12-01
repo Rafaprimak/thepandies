@@ -9,22 +9,20 @@ export const EDICAO = "2026";
 // foto: coloque o arquivo em public/assets/fotos/ e escreva o nome aqui
 // (ex.: foto: "adri.jpg"). Sem foto, aparece a inicial.
 export const ATLETAS = [
-  { nome: "Adri",    foto: "" },
+  { nome: "Adri",    foto: "adri.jpg" },
   { nome: "Beatriz", foto: "" },
-  { nome: "Fer",     foto: "" },
-  { nome: "Giovane", foto: "" },
-  { nome: "Gu",      foto: "" },
-  { nome: "Ingrid",  foto: "" },
-  { nome: "Kau",     foto: "" },
+  { nome: "Fer",     foto: "fer.jpg" },
+  { nome: "Giovane", foto: "giovane.jpg" },
+  { nome: "Gu",      foto: "gu.jpg" },
+  { nome: "Kau",     foto: "kau.jpg" },
   { nome: "Lena",    foto: "" },
   { nome: "Luan",    foto: "" },
-  { nome: "Maju",    foto: "" },
-  { nome: "Manu",    foto: "" },
+  { nome: "Manu",    foto: "manu.jpg" },
   { nome: "Mari",    foto: "" },
   { nome: "Nicole",  foto: "" },
-  { nome: "Rafa",    foto: "" },
+  { nome: "Rafa",    foto: "rafa.jpg" },
   { nome: "Thome",   foto: "" },
-  { nome: "Valéria", foto: "" },
+  { nome: "Valéria", foto: "valeria.jpg" },
   { nome: "Yas",     foto: "" },
 ];
 

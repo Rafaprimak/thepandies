@@ -44,6 +44,7 @@ $("#n-atl").textContent = String(ATLETAS.length).padStart(2, "0");
 /* ---------------- navegação entre telas ---------------- */
 function mostrar(id) {
   document.querySelectorAll(".view").forEach((v) => (v.hidden = v.id !== id));
+  document.body.dataset.tela = id;
   window.scrollTo(0, 0);
 }
 document.addEventListener("click", (e) => {
@@ -119,28 +120,63 @@ $("#grade-quem").addEventListener("click", (e) => {
   voto.respostas = {};
   voto.idx = 0;
   voto.editando = false;
-  abrirPergunta();
+  trocarPara(0);
 });
 
-function abrirPergunta() {
+/* Cortina entre categorias: sempre que muda de pergunta, cobre a tela com
+   "Categoria X de 8 + nome", troca o conteúdo por baixo e descobre. */
+let trocando = false;
+function trocarPara(idx) {
+  if (trocando) return;
+  trocando = true;
+  const q = PERGUNTAS[idx];
+  const cortina = $("#troca");
+  $("#troca-n").textContent = `Categoria ${idx + 1} de ${PERGUNTAS.length}`;
+  $("#troca-t").textContent = q.titulo;
+  $("#troca-pips").innerHTML = PERGUNTAS.map((_, i) => `<i class="${i < idx ? "ok" : i === idx ? "agora" : ""}"></i>`).join("");
+  cortina.className = "troca";
+  cortina.hidden = false;
+  void cortina.offsetWidth;
+  cortina.classList.add("entra");
+  setTimeout(() => {
+    voto.idx = idx;
+    abrirPergunta("chega");
+  }, 420);
+  setTimeout(() => cortina.classList.add("sai"), 1250);
+  setTimeout(() => { cortina.hidden = true; trocando = false; }, 1650);
+}
+
+function abrirPergunta(anima = "") {
   const q = PERGUNTAS[voto.idx];
   const escolhido = voto.respostas[q.id];
-  $("#q-passo").textContent = `Categoria ${voto.idx + 1} de ${PERGUNTAS.length}`;
+  $("#q-passo").textContent = `${voto.idx + 1} de ${PERGUNTAS.length}`;
   $("#q-eleitor").innerHTML = `Juiz(a): <b>${esc(voto.eleitor)}</b>`;
   desenharPips();
   $("#q-titulo").textContent = q.titulo;
   $("#q-frase").textContent = q.frase;
   $("#grade-q").innerHTML = ATLETAS.map((a) => atleta(a.nome, { sel: a.nome === escolhido })).join("");
-  $("#q-prox").disabled = !escolhido;
-  $("#q-prox").textContent = voto.editando ? "Voltar para a revisão" : voto.idx === PERGUNTAS.length - 1 ? "Revisar votos" : "Próxima";
+  $("#grade-q").querySelectorAll(".atleta").forEach((c, i) => c.style.setProperty("--i", i));
+  const corpo = $("#v-pergunta .q-corpo");
+  corpo.classList.remove("chega", "volta");
+  void corpo.offsetWidth;
+  if (anima) corpo.classList.add(anima);
+  atualizarRodapeVoto();
   mostrar("v-pergunta");
+}
+function atualizarRodapeVoto() {
+  const escolhido = voto.respostas[PERGUNTAS[voto.idx].id];
+  const ultimo = voto.idx === PERGUNTAS.length - 1;
+  $("#q-meu").innerHTML = escolhido
+    ? `${avatar(escolhido, "p")}<span>Seu voto<b>${esc(escolhido)}</b></span>`
+    : `<span class="vazio">Toque em quem merece o Pandie</span>`;
+  $("#q-prox").disabled = !escolhido;
+  $("#q-prox").textContent = voto.editando ? "Voltar à súmula" : ultimo ? "Ver súmula" : "Próxima categoria";
 }
 function desenharPips() {
   $("#q-pips").innerHTML = PERGUNTAS.map(
     (q, i) => `<svg class="${voto.respostas[q.id] ? "ok" : ""}${i === voto.idx ? " agora" : ""}"><use href="#trofeu"/></svg>`
   ).join("");
 }
-let avancando;
 $("#grade-q").addEventListener("click", (e) => {
   const b = e.target.closest(".atleta");
   if (!b) return;
@@ -151,23 +187,22 @@ $("#grade-q").addEventListener("click", (e) => {
     c.querySelector(".time").textContent = c === b ? "Meu voto" : "Panleaders Storm";
   });
   desenharPips();
-  $("#q-prox").disabled = false;
-  clearTimeout(avancando);
-  avancando = setTimeout(proxima, 650);
+  atualizarRodapeVoto();
+  const bt = $("#q-prox");
+  bt.classList.remove("pulsa");
+  void bt.offsetWidth;
+  bt.classList.add("pulsa");
 });
-function proxima() {
-  clearTimeout(avancando);
+$("#q-prox").addEventListener("click", () => {
   if (voto.editando || voto.idx >= PERGUNTAS.length - 1) return abrirRevisao();
-  voto.idx++;
-  abrirPergunta();
-}
-$("#q-prox").addEventListener("click", proxima);
+  trocarPara(voto.idx + 1);
+});
 $("#q-voltar").addEventListener("click", () => {
-  clearTimeout(avancando);
+  if (trocando) return;
   if (voto.editando) return abrirRevisao();
   if (voto.idx === 0) return abrirQuem();
   voto.idx--;
-  abrirPergunta();
+  abrirPergunta("volta");
 });
 
 function abrirRevisao() {
@@ -203,7 +238,7 @@ $("#enviar").addEventListener("click", async () => {
     aviso($("#aviso-envio"), err.message);
     bt.disabled = err.status === 409;
   } finally {
-    bt.textContent = "Enviar meus votos";
+    bt.textContent = "Entregar a súmula";
   }
 });
 
