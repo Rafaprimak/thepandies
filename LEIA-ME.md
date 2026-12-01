@@ -1,18 +1,18 @@
 # The Pandies 2026 — Panleaders Storm
 
+Site em Cloudflare Workers (site estático + API) com votos salvos em Cloudflare KV.
+
 ## Rodar no seu PC
     npm install
-    npm run dev          → abre em http://localhost:8788
-Senha local: está em `.dev.vars` (teste123).
+    npm run dev          → abre em http://localhost:8787
+Senha local: crie um arquivo `.dev.vars` com `ADMIN_PASSWORD=suasenha`.
 
-## Publicar no Cloudflare (uma vez só)
-    npx wrangler login
-    npx wrangler kv namespace create VOTES        → copie o "id" para o wrangler.toml
-    npx wrangler pages project create pandies     → branch de produção: main
-    npx wrangler pages secret put ADMIN_PASSWORD --project-name pandies   → digite a senha
-    npm run deploy
+## Publicar
+O repositório está ligado ao Cloudflare (Workers → thepandies). Cada push na `main` publica sozinho.
+O banco de votos (KV) é criado automaticamente no primeiro deploy.
 
-Depois de mudar qualquer coisa: `npm run deploy` de novo.
+Senha da organização: no painel do Worker → Settings → Variables and Secrets →
+Add → tipo **Secret**, nome `ADMIN_PASSWORD`.
 
 ## Onde mexer
 - Perguntas e atletas: `public/config.js`
@@ -22,3 +22,8 @@ Depois de mudar qualquer coisa: `npm run deploy` de novo.
 ## Organização
 Link "Área da organização" no rodapé (ou `/#organizacao`) → senha →
 **Começar a cerimônia** (revelação) ou **Analisar respostas** (remover repetidos).
+
+## Estrutura
+- `public/` — o site (HTML, CSS, JS, imagens)
+- `src/index.js` — Worker: manda `/api/*` para o backend e o resto para o site
+- `src/api/` — votar, status e área da organização

@@ -1,9 +1,13 @@
-name = "pandies"
-pages_build_output_dir = "./public"
+name = "thepandies"
+main = "src/index.js"
 compatibility_date = "2025-01-01"
 
-# Banco de votos (Cloudflare KV). Troque o id pelo que aparecer em:
-#   npx wrangler kv namespace create VOTES
+# Site estático (index.html, css, js, imagens)
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Banco de votos (Cloudflare KV)
 [[kv_namespaces]]
 binding = "VOTES"
-id = "COLE_AQUI_O_ID_DO_KV"

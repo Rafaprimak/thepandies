@@ -1,4 +1,4 @@
-import { json, senhaOk, listarVotos, apurar } from "../../lib/server.js";
+import { json, senhaOk, listarVotos, apurar } from "../server.js";
 
 // POST /api/admin  { senha, acao: "login" | "listar" | "resultados" | "remover", ids? }
 export async function onRequestPost({ request, env }) {

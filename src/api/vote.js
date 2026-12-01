@@ -1,4 +1,4 @@
-import { json, sha, NOMES, IDS } from "../../lib/server.js";
+import { json, sha, NOMES, IDS } from "../server.js";
 
 // POST /api/vote  { eleitor, aparelho, respostas: { [idPergunta]: nomeAtleta } }
 export async function onRequestPost({ request, env }) {
