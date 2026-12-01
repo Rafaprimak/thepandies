@@ -1,4 +1,4 @@
-import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=3";
+import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=4";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -524,7 +524,7 @@ function ir(n) {
     timers.push(setTimeout(() => requestAnimationFrame(passo), 250));
   }
   if (s.suspense) {
-    s.revelado ? revelar(false) : (rufar(3.2), timers.push(setTimeout(() => revelar(true), 3300)));
+    s.revelado ? revelar(false) : (rufar(1.6), timers.push(setTimeout(() => revelar(true), 1700)));
   }
 }
 function revelar(festa) {
