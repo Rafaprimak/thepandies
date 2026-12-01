@@ -418,12 +418,6 @@ $("#abrir-show").addEventListener("click", async () => {
   }
 });
 
-function embaralha(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  return a;
-}
-
 function montarSlides({ total, ranking }) {
   const temas = ["t-red", "t-cyan", "t-gold", "t-ink"];
   const d = (i) => `style="--d:${(i * 0.18).toFixed(2)}s"`;
@@ -461,17 +455,24 @@ function montarSlides({ total, ranking }) {
         ${r.length ? "" : `<p class="in" ${d(4)}><b>Ninguém recebeu voto nessa categoria.</b></p>`}</div>` });
     if (!r.length) return;
 
-    const indicados = embaralha(r.slice(0, 3));
-    slides.push({ tema: "t-black", html: `<div class="slide">
-        <p class="k in">${esc(q.titulo)}</p>
-        <h2 class="in" ${d(1)}>${indicados.length > 1 ? "Os indicados são…" : "Só teve um indicado…"}</h2>
-        <div class="indicados">${indicados.map((x, j) => `<div class="in" ${d(j * 3 + 4)}>${atleta(x.nome, { tag: "div" })}</div>`).join("")}</div></div>` });
-
-    const max = r[0].votos;
-    const vencedores = r.filter((x) => x.votos === max);
-    const nomes = vencedores.map((x) => esc(x.nome)).join(" e ");
-    const pct = Math.round((max / total) * 100);
-    slides.push({ tema: "t-black", suspense: true, html: `<div class="slide suspense">
+    // pódio: até 3 lugares pelo número de votos (empate divide o mesmo degrau)
+    const lugares = [];
+    for (const x of r) {
+      const ult = lugares[lugares.length - 1];
+      if (ult && ult.votos === x.votos) ult.nomes.push(x.nome);
+      else if (lugares.length < 3) lugares.push({ votos: x.votos, nomes: [x.nome] });
+      else break;
+    }
+    const escala = (n) => (n === 1 ? 1 : n === 2 ? 0.7 : 0.52);
+    const degrau = (l, i) => `<div class="deg p${i + 1}" style="--k:${escala(l.nomes.length)}">
+          <div class="deg-gente">${l.nomes.map((nome) => i === 0
+            ? `<span class="ganhador">${avatar(nome)}<svg aria-hidden="true"><use href="#medalha"/></svg></span>`
+            : avatar(nome)).join("")}</div>
+          <b class="deg-nome">${l.nomes.map(esc).join(" e ")}</b>
+          <small class="deg-v">${l.votos} ${l.votos === 1 ? "voto" : "votos"}${i === 0 ? ` · ${Math.round((l.votos / total) * 100)}%` : ""}</small>
+          <div class="bloco"><span>${i + 1}</span></div>
+        </div>`;
+    slides.push({ tema: "t-black", suspense: true, lugares: lugares.length, html: `<div class="slide suspense">
         <div class="antes slide">
           <p class="k in">E o Pandie de</p>
           <h2 class="in" ${d(1)}>${esc(q.titulo)}</h2>
@@ -479,11 +480,10 @@ function montarSlides({ total, ranking }) {
           <div class="pontos"><i></i><i></i><i></i></div>
         </div>
         <div class="vence">
-          ${vencedores.length > 1 ? `<p class="k">Empate!</p>` : ""}
-          <div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center">${vencedores.map((x) => `<span class="ganhador">${avatar(x.nome, "g")}<svg aria-hidden="true"><use href="#medalha"/></svg></span>`).join("")}</div>
-          <h1>${nomes}</h1>
-          <p class="votos">${max} ${max === 1 ? "voto" : "votos"} · ${pct}% da galera</p>
-          <ol class="rank">${r.slice(0, 5).map((x) => `<li><span>${esc(x.nome)}</span><span class="b"><i data-w="${(x.votos / max) * 100}"></i></span><span class="v">${x.votos}</span></li>`).join("")}</ol>
+          <p class="k">Pandie de</p>
+          <h2 class="vence-t">${esc(q.titulo)}</h2>
+          ${lugares[0].nomes.length > 1 ? `<p class="empate">Empate no topo!</p>` : ""}
+          <div class="podio">${lugares.map(degrau).join("")}</div>
         </div></div>` });
   });
 
@@ -531,9 +531,15 @@ function revelar(festa) {
   const s = slides[atual];
   s.revelado = true;
   palco.className = "palco t-black";
-  palco.querySelector(".suspense").classList.add("revelado");
-  requestAnimationFrame(() => palco.querySelectorAll(".rank i").forEach((i) => (i.style.width = i.dataset.w + "%")));
-  if (festa) { prato(); confete(); }
+  const sus = palco.querySelector(".suspense");
+  sus.classList.add("revelado");
+  // voltando para um slide já revelado: mostra o pódio inteiro de uma vez
+  sus.classList.toggle("ja", !festa);
+  if (!festa) return;
+  // 3º, 2º e por fim o 1º (mesmos tempos do CSS: .p3 .2s, .p2 1s, .p1 1.9s)
+  if (s.lugares >= 3) timers.push(setTimeout(() => bumbo(), 200));
+  if (s.lugares >= 2) timers.push(setTimeout(() => bumbo(), 1000));
+  timers.push(setTimeout(() => { prato(); confete(); }, 1900));
 }
 function avancar() {
   const s = slides[atual];
@@ -599,6 +605,20 @@ function rufar(seg) {
 function pararRufar() {
   fontes.forEach((s) => { try { s.stop(); } catch {} });
   fontes = [];
+}
+// "tum" grave quando um degrau do pódio sobe
+function bumbo() {
+  const c = audio();
+  if (!c) return;
+  const t = c.currentTime;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = "sine";
+  o.frequency.setValueAtTime(130, t);
+  o.frequency.exponentialRampToValueAtTime(42, t + 0.3);
+  g.gain.setValueAtTime(0.7, t);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+  o.connect(g).connect(c.destination);
+  o.start(t); o.stop(t + 0.5);
 }
 function prato() {
   const c = audio();
