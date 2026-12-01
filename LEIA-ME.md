@@ -1,4 +1,4 @@
-# The Pandies 2026 — Panleaders Storm
+# The Pandies 2026 — Panleaders
 
 Site em Cloudflare Workers (site estático + API) com votos salvos em Cloudflare KV.
 

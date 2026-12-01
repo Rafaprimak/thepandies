@@ -1,4 +1,4 @@
-import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=6";
+import { EDICAO, ATLETAS, PERGUNTAS } from "./config.js?v=7";
 
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -12,7 +12,7 @@ const sessao = guarda("sessionStorage");
 
 /* ---------------- atletas / avatar ---------------- */
 const FOTO = Object.fromEntries(ATLETAS.map((a) => [a.nome, a.foto]));
-const CORES = [["#e3192b", "#fff"], ["#29d3ef", "#04232a"], ["#f2c14e", "#2a1d02"], ["#f4f1ea", "#151515"], ["#7d0c16", "#fff"], ["#14707f", "#fff"]];
+const CORES = [["#e3192b", "#fff"], ["#c9ccd1", "#151515"], ["#f2c14e", "#2a1d02"], ["#f4f1ea", "#151515"], ["#7d0c16", "#fff"], ["#2b2b2e", "#fff"]];
 function cor(txt) {
   let h = 7;
   for (const c of txt) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -38,7 +38,16 @@ function atleta(nome, { tag = "button", sel = false } = {}) {
 
 /* ---------------- página inicial ---------------- */
 const medalhaLi = (q) => `<li><svg aria-hidden="true"><use href="#medalha"/></svg><b>${esc(q.titulo)}</b></li>`;
-$("#medalhas").innerHTML = PERGUNTAS.filter((q) => !q.palco).map(medalhaLi).join("");
+const catLi = (q, i) => `<li><span class="c-n">${String(i + 1).padStart(2, "0")}</span><svg class="c-med" aria-hidden="true"><use href="#medalha"/></svg><b>${esc(q.titulo)}</b><p>${esc(q.frase)}</p></li>`;
+const demais = PERGUNTAS.filter((q) => !q.palco);
+$("#medalhas").innerHTML = demais.map(catLi).join("");
+$("#n-demais").textContent = demais.length;
+document.querySelectorAll(".n-cat").forEach((el) => (el.textContent = PERGUNTAS.length));
+// botão fixo no celular: aparece quando o botão do topo já passou
+const ctaFixo = $("#cta-fixo");
+ctaFixo.querySelector("button").addEventListener("click", () => $("#comecar").click());
+if ("IntersectionObserver" in window)
+  new IntersectionObserver(([e]) => ctaFixo.classList.toggle("on", !e.isIntersecting && e.boundingClientRect.top < 0)).observe($("#comecar"));
 $("#medalhas-palco").innerHTML = PERGUNTAS.filter((q) => q.palco).map(medalhaLi).join("");
 $("#palco-bloco").hidden = !PERGUNTAS.some((q) => q.palco);
 $("#n-cat").textContent = String(PERGUNTAS.length).padStart(2, "0");
@@ -419,11 +428,11 @@ $("#abrir-show").addEventListener("click", async () => {
 });
 
 function montarSlides({ total, ranking }) {
-  const temas = ["t-red", "t-cyan", "t-gold", "t-ink"];
+  const temas = ["t-red", "t-sangue", "t-gold", "t-ink"];
   const d = (i) => `style="--d:${(i * 0.18).toFixed(2)}s"`;
   slides = [
     { tema: "t-black", html: `<div class="slide">
-        <img class="logo-s in" src="assets/logo.png" alt="">
+        <img class="logo-s in" src="assets/logo.webp" alt="">
         <p class="k in" ${d(2)}>Senhoras e senhores, bem-vindos ao</p>
         <div class="placar in" ${d(3)}><div class="placar-tela"><span class="p-nome led">The Pandies</span></div></div>
         <p class="dica in" ${d(6)}>Toque, clique ou use a seta → para avançar</p></div>` },
@@ -501,12 +510,12 @@ function montarSlides({ total, ranking }) {
   slides.push({ tema: "t-black", festa: true, html: `<div class="slide adeus">
       <div class="coracoes" aria-hidden="true">${Array.from({ length: 16 }, (_, i) => `<i style="--x:${(i * 37) % 100}%;--t:${7 + (i % 5)}s;--a:${((i * 0.9) % 7).toFixed(1)}s;--s:${0.6 + (i % 4) * 0.25}">♥</i>`).join("")}</div>
       <figure class="polaroid in" ${d(1)}>
-        <img src="assets/time.jpg" alt="Time Panleaders Storm reunido com as medalhas">
+        <img src="assets/time.jpg" alt="Time Panleaders reunido com as medalhas">
         <figcaption>nossa família ♥ ${EDICAO}</figcaption>
       </figure>
       <h1 class="in" ${d(4)}>Obrigado pelo ano de <span class="ano">${EDICAO}</span></h1>
       <p class="fofo in" ${d(6)}>No cheer ninguém voa sozinho, e esse ano provou isso. Obrigado por cada treino, cada queda segurada e cada 5, 6, 7, 8 juntos.</p>
-      <p class="assina in" ${d(9)}>com carinho, Panleaders Storm ♥</p>
+      <p class="assina in" ${d(9)}>com carinho, Panleaders ♥</p>
     </div>` });
 
   $("#segs").innerHTML = slides.map(() => "<i></i>").join("");
@@ -665,7 +674,7 @@ function confete() {
   const cv = $("#confete"), ctx = cv.getContext("2d");
   const dpr = Math.min(2, devicePixelRatio || 1);
   const W = (cv.width = innerWidth * dpr), H = (cv.height = innerHeight * dpr);
-  const cores = ["#e3192b", "#29d3ef", "#f2c14e", "#ffffff", "#ffe9a3"];
+  const cores = ["#e3192b", "#ffffff", "#f2c14e", "#c9ccd1", "#ff5a67"];
   const ps = Array.from({ length: 220 }, () => ({
     x: W / 2 + (Math.random() - 0.5) * W * 0.3, y: H * 0.55,
     vx: (Math.random() - 0.5) * 26 * dpr, vy: -(10 + Math.random() * 22) * dpr,

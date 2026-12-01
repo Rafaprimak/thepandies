@@ -4,13 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Pandies 2026</title>
-<meta name="description" content="Premiação anual da Panleaders Storm. Vote nos destaques da temporada.">
+<meta name="description" content="Premiação anual da Panleaders. Vote nos destaques da temporada.">
 <meta name="theme-color" content="#000000">
-<link rel="icon" href="assets/logo.png">
+<link rel="icon" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -80,10 +81,17 @@
 
   <!-- ===================== INÍCIO ===================== -->
   <section class="view" id="v-inicio">
-    <div class="arena">
+    <header class="arena">
+      <!-- arranhões de garra, como no fundo da logo -->
+      <svg class="garras" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M58 104 L95 -4 L97.5 -4 L61 104Z"/>
+        <path d="M70 104 L103 8 L105 8 L72.6 104Z"/>
+        <path d="M-6 70 L40 -4 L42 -4 L-3 70Z"/>
+      </svg>
       <div class="hero-topo band">
-        <img class="logo" src="assets/logo.png" alt="Panleaders Cheerleaders e Storm">
+        <img class="logo" src="assets/logo.webp" alt="Panleaders Cheerleaders" width="640" height="640">
         <div class="hero-meio">
+          <p class="eyebrow">Premiação anual da Panleaders</p>
           <div class="placar" role="img" aria-label="The Pandies, temporada 2026">
             <div class="placar-tela">
               <span class="p-the led">The</span>
@@ -91,8 +99,8 @@
             </div>
             <div class="placar-celulas">
               <div><small>Temporada</small><b class="led verm">2026</b></div>
-              <div><small>Categorias</small><b class="led verm" id="n-cat">08</b></div>
-              <div><small>Atletas</small><b class="led verm" id="n-atl">17</b></div>
+              <div><small>Categorias</small><b class="led verm" id="n-cat">20</b></div>
+              <div><small>Atletas</small><b class="led verm" id="n-atl">15</b></div>
             </div>
           </div>
           <div class="cta">
@@ -101,9 +109,22 @@
           </div>
         </div>
       </div>
-    </div>
+    </header>
+
+    <section class="passos band" aria-labelledby="t-passos">
+      <h2 class="sec-t" id="t-passos">Como funciona</h2>
+      <ol class="passos-lista">
+        <li><b>1</b><div><h3>Diga quem é você</h3><p>Escolha seu nome na chamada. Cada nome vota uma vez só.</p></div></li>
+        <li><b>2</b><div><h3>Vote nas <span class="n-cat">20</span> categorias</h3><p>Uma por vez, escolhendo um atleta. Leva uns 3 minutos.</p></div></li>
+        <li><b>3</b><div><h3>Espere a cerimônia</h3><p>Ninguém vê o resultado antes da noite da premiação.</p></div></li>
+      </ol>
+    </section>
 
     <section class="premios band" aria-labelledby="t-premios">
+      <div class="premios-cab">
+        <h2 class="sec-t" id="t-premios">As categorias</h2>
+        <p>A premiação mais prestigiada (e menos oficial) do cheer. Sem recurso, sem recontagem, sem dedução.</p>
+      </div>
       <div class="palco-bloco" id="palco-bloco">
         <div class="palco-cab">
           <h2 class="led">Palco principal</h2>
@@ -111,17 +132,22 @@
         </div>
         <ol class="varal varal-palco" id="medalhas-palco"></ol>
       </div>
-      <div class="premios-cab">
-        <h2 id="t-premios">Medalhas em jogo</h2>
-        <p>A premiação mais prestigiada (e menos oficial) do cheer. Sem recurso, sem recontagem, sem dedução.</p>
+      <div class="cats-cab">
+        <h3>E mais <span id="n-demais">16</span> medalhas</h3>
+        <span class="arraste" aria-hidden="true">arraste para o lado →</span>
       </div>
-      <ol class="varal" id="medalhas"></ol>
+      <ol class="cats" id="medalhas"></ol>
     </section>
 
     <footer class="rodape band">
-      <span>The Pandies · Panleaders Storm</span>
+      <span>The Pandies 2026 · Panleaders</span>
       <a href="#organizacao">Área da organização</a>
     </footer>
+
+    <!-- celular: botão fixo quando o do topo sai da tela -->
+    <div class="cta-fixo" id="cta-fixo">
+      <button class="btn" type="button" tabindex="-1">Votar agora</button>
+    </div>
   </section>
 
   <!-- ===================== QUEM É VOCÊ ===================== -->
@@ -204,7 +230,7 @@
     <p class="lead">Seu voto foi entregue. Os vencedores só aparecem na cerimônia do The Pandies. Até lá, bico calado.</p>
     <figure class="fim-foto">
       <img src="assets/time.jpg" alt="Time Panleaders reunido com as medalhas no Legacy Cheer Champion" loading="lazy">
-      <figcaption>Panleaders Storm · temporada 2026</figcaption>
+      <figcaption>Panleaders · temporada 2026</figcaption>
     </figure>
     <button class="voltar" type="button" data-ir="v-inicio">Voltar ao início</button>
   </section>
@@ -274,6 +300,6 @@
   </div>
 </div>
 
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=7"></script>
 </body>
 </html>
