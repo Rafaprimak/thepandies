@@ -85,9 +85,16 @@ if (!aparelho) {
 }
 const voto = { eleitor: "", respostas: {}, idx: 0, editando: false };
 
-$("#comecar").addEventListener("click", () => {
+$("#comecar").addEventListener("click", async () => {
   if (musica.paused && !som.hidden) tocar();
-  const ja = local.get("votou");
+  let ja = local.get("votou");
+  // se a organização apagou o voto, o servidor libera o nome e o aparelho também
+  if (ja) {
+    try {
+      const { votaram } = await api("/api/status");
+      if (!votaram.includes(ja)) { local.del("votou"); ja = null; }
+    } catch {}
+  }
   if (ja) {
     $("#fim-titulo").textContent = `${ja}, você já votou!`;
     $("#fim-cat").textContent = `${PERGUNTAS.length}/${PERGUNTAS.length}`;
